@@ -1,0 +1,454 @@
+{
+  "title": "Haunted Key Hunt",
+  "introText": "You are now locked inside Midnight Manor. You are in the foyer, Dusty portraits stare down at you. A cold draft comes from the basement door. A ghost girl stands in the middle. An old candle sits on a table.",
+  "startLocationId": "foyer",
+  "turnLimit": 50,
+
+  "locations": [
+    {
+      "id": "foyer",
+      "name": "Foyer",
+      "description": "Dusty portraits stare down at you. A cold draft comes from the basement door. A ghost girl stands in the middle. An old candle sits on a table.",
+      "backgroundImage": "src/images/foyer.png",
+      "exits": [
+        { "label": "Go to Basement", "targetLocationId": "basement" },
+        { "label": "Go to Library", "targetLocationId": "library" },
+        { "label": "Go to Kitchen", "targetLocationId": "kitchen" }
+      ],
+      "objectIds": ["candle"],
+      "npcIds": ["ghostGirl"],
+      "isEnding": false,
+      "endingType": null
+    },
+    {
+      "id": "basement",
+      "name": "Basement",
+      "description": "The basement smells of damp stone. A locked door bars your way. A portrait hangs crookedly on the wall.",
+      "backgroundImage": "src/images/basement.png",
+      "exits": [
+        { "label": "Back to Foyer", "targetLocationId": "foyer" },
+        { "label": "Open Locked Door", "targetLocationId": "secretRoom", "requiresUnlock": true }
+      ],
+      "objectIds": ["lockedDoor"],
+      "npcIds": ["portrait"],
+      "isEnding": false,
+      "endingType": null
+    },
+    {
+      "id": "bedroom",
+      "name": "Bedroom",
+      "description": "A dusty bedroom with old furniture and faded curtains. A rusty key lies on the nightstand. A painting hangs on the wall.",
+      "backgroundImage": "src/images/bedroom.png",
+      "exits": [
+        { "label": "Back to Foyer", "targetLocationId": "foyer" }
+      ],
+      "objectIds": ["rustyKey", "painting"],
+      "npcIds": [],
+      "isEnding": false,
+      "endingType": null
+    },
+    {
+      "id": "library",
+      "name": "Library",
+      "description": "Room of books. A ghost hovers near a shelf. A gear lies on a table.",
+      "backgroundImage": "src/images/library.png",
+      "exits": [
+        { "label": "Back to Foyer", "targetLocationId": "foyer" },
+        { "label": "Go to Bedroom", "targetLocationId": "bedroom" }
+      ],
+      "objectIds": ["gear"],
+      "npcIds": ["libraryGhost"],
+      "isEnding": false,
+      "endingType": null
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "description": "An old, dusty kitchen with cobwebs covering the cabinets. A skeleton leans against the counter, and a fresh fish lies on the table.",
+      "backgroundImage": "src/images/kitchen.png",
+      "exits": [
+        { "label": "Back to Foyer", "targetLocationId": "foyer" },
+        { "label": "Go to Workshop", "targetLocationId": "workshop" }
+      ],
+      "objectIds": ["fish"],
+      "npcIds": ["skeleton"],
+      "isEnding": false,
+      "endingType": null
+    },
+    {
+      "id": "workshop",
+      "name": "Workshop",
+      "description": "A cramped workshop crammed with gears, broken clocks, and half-finished contraptions. A closed hatch in the ceiling seems to lead upwards. A note and a doll sit on a workbench.",
+      "backgroundImage": "src/images/workshop.png",
+      "exits": [
+        { "label": "Back to Kitchen", "targetLocationId": "kitchen"},
+        { "label": "Climb Through Hatch", "targetLocationId": "attic", "requiresUnlock": true
+      }
+      ],
+      "objectIds": ["note", "doll"],
+      "npcIds": []
+    },
+    {
+      "id": "attic",
+      "name": "Attic",
+      "description": "Dusty attic. A small cat watches you curiously.",
+      "backgroundImage": "src/images/attic.png",
+      "exits": [
+        { "label": "Back to Workshop", "targetLocationId": "workshop" }
+      ],
+      "objectIds": [],
+      "npcIds": ["cat"],
+      "isEnding": false,
+      "endingType": null
+    }
+  ],
+
+  "items": [
+    {
+      "id": "candle",
+      "name": "Candle",
+      "description": "A small wax candle. It might help you see in the dark.",
+      "portable": true,
+      "initialLocationId": "foyer",
+      "attributes": ["lightSource"]
+    },
+    {
+      "id": "lockedDoor",
+      "name": "Locked Door",
+      "description": "A heavy door with an odd keyhole.",
+      "portable": false,
+      "initialLocationId": "basement",
+      "attributes": ["lock"]
+    },
+    {
+      "id": "masterKey",
+      "name": "Master Key",
+      "description": "The completed key that unlocks your escape.",
+      "portable": true,
+      "initialLocationId": "secretRoom",
+      "attributes": ["finalKey"]
+    },
+    {
+      "id": "rustyKey",
+      "name": "Rusty Key",
+      "description": "An old, rust-covered key.",
+      "portable": true,
+      "initialLocationId": "bedroom",
+      "attributes": []
+    },
+    {
+      "id": "fish",
+      "name": "Fish",
+      "description": "A fresh fish, still slightly cold from storage.",
+      "portable": true,
+      "initialLocationId": "kitchen",
+      "attributes": []
+    },
+    {
+    "id": "painting",
+    "name": "Painting",
+    "description": "A painting that seems to have a faint map drawn on it but its too dark to tell.",
+    "portable": false,
+    "initialLocationId": "foyer",
+    "attributes": []
+  },
+  {
+    "id": "note",
+    "name": "Note",
+    "description": "A note, it reads: 'If you want to find the furry friend, fix the doll.'",
+    "portable": false,
+    "initialLocationId": "workshop",
+    "attributes": []
+  },
+  {
+    "id": "doll",
+    "name": "Doll",
+    "description": "A doll that looks like its missing a gear from its back.",
+    "portable": false,
+    "initialLocationId": "workshop",
+    "attributes": []
+  },
+  {
+    "id": "gear",
+    "name": "Gear",
+    "description": "A small metal gear.",
+    "portable": true,
+    "initialLocationId": "library",
+    "attributes": []
+  }
+  ],
+  "npcs": [
+    {
+      "id": "ghostGirl",
+      "name": "Ghost Girl",
+      "locationId": "foyer",
+      "dialogueTreeId": "ghostGirlTree"
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "locationId": "kitchen",
+      "dialogueTreeId": "skeletonTree"
+    },
+    {
+      "id": "libraryGhost",
+      "name": "Library Ghost",
+      "locationId": "library",
+      "dialogueTreeId": "libraryGhostTree"
+    },
+    {
+      "id": "cat",
+      "name": "Cat",
+      "locationId": "attic",
+      "dialogueTreeId": "catTree"
+    },
+    {
+      "id": "portrait",
+      "name": "Talking Portrait",
+      "locationId": "basement",
+      "dialogueTreeId": "portraitTree"
+    }
+  ],
+
+  "dialogueTrees": [
+    {
+      "id": "ghostGirlTree",
+      "startNodeId": "gg1",
+      "nodes": [
+        {
+          "id": "gg1",
+          "text": "“You shouldn’t be here…”",
+          "choices": [
+            { "text": "Who are you?", "nextNodeId": "gg2" },
+            { "text": "How do I get out?", "nextNodeId": "gg3" }
+          ],
+          "endNode": false
+        },
+        {
+          "id": "gg2",
+          "text": "“I was lost here long ago… make sure you find the key.”",
+          "choices": [],
+          "endNode": true
+        },
+        {
+          "id": "gg3",
+          "text": "\"The basement hides what you seek, but the door will not open easily.\"",
+          "choices": [],
+          "endNode": true
+        }
+      ]
+    },
+    {
+      "id": "skeletonTree",
+      "startNodeId": "sk1",
+      "nodes": [
+        {
+          "id": "sk1",
+          "text": "*The skeleton's jaw clatters as it speaks* \"Ah, a visitor! I have a riddle for you...\"",
+          "choices": [
+            { "text": "Tell me the riddle", "nextNodeId": "sk2" },
+            { "text": "I'm not interested", "nextNodeId": "sk3" }
+          ],
+          "endNode": false
+        },
+        {
+          "id": "sk2",
+          "text": "\"What has keys but no locks, space but no room, and you can enter but not go inside?\" *The skeleton chuckles* \"The answer is... a keyboard! Ha ha!\"",
+          "choices": [],
+          "endNode": true
+        },
+        {
+          "id": "sk3",
+          "text": "\"Oh, but you must hear it! What has keys but no locks, space but no room, and you can enter but not go inside?\" *The skeleton waits expectantly*",
+          "choices": [
+            { "text": "A keyboard?", "nextNodeId": "sk4" },
+            { "text": "I don't know", "nextNodeId": "sk4" }
+          ],
+          "endNode": false
+        },
+        {
+          "id": "sk4",
+          "text": "\"Yes! A keyboard! Brilliant!\" *The skeleton's bones rattle with laughter* \"That was my favorite riddle when I was alive!\"",
+          "choices": [],
+          "endNode": true
+        }
+      ]
+    },
+    {
+      "id": "libraryGhostTree",
+      "startNodeId": "lg1",
+      "nodes": [
+        {
+          "id": "lg1",
+          "text": "*A translucent figure materializes among the bookshelves* \"Ah, another seeker of knowledge... or perhaps keys?\"",
+          "choices": [
+            { "text": "What do you mean?", "nextNodeId": "lg2" },
+            { "text": "Do you know about keys?", "nextNodeId": "lg3" }
+          ],
+          "endNode": false
+        },
+        {
+          "id": "lg2",
+          "text": "\"I see many things from beyond... Let me test your wisdom with a riddle.\"",
+          "choices": [
+            { "text": "Tell me the riddle", "nextNodeId": "lg4" },
+            { "text": "I don't have time for riddles", "nextNodeId": "lg5" }
+          ],
+          "endNode": false
+        },
+        {
+          "id": "lg3",
+          "text": "\"Keys... yes, I know of keys. But beware, not all that glitters is gold, and not all keys unlock what you seek.\"",
+          "choices": [
+            { "text": "What do you mean?", "nextNodeId": "lg4" }
+          ],
+          "endNode": false
+        },
+        {
+          "id": "lg4",
+          "text": "\"Here is my riddle: I am found where the weary rest, I am old and covered in rust, I promise freedom but deliver only doom. What am I?\"",
+          "choices": [
+            { "text": "A rusty key?", "nextNodeId": "lg6" },
+            { "text": "I don't know", "nextNodeId": "lg6" }
+          ],
+          "endNode": false
+        },
+        {
+          "id": "lg5",
+          "text": "\"Time is what you lack, yet you waste it here. Very well... I am found where the weary rest, I am old and covered in rust, I promise freedom but deliver only doom. What am I?\"",
+          "choices": [
+            { "text": "A rusty key?", "nextNodeId": "lg6" },
+            { "text": "I don't know", "nextNodeId": "lg6" }
+          ],
+          "endNode": false
+        },
+        {
+          "id": "lg6",
+          "text": "\"Yes... a rusty key. Look carefully among these shelves. But remember my warning: not all keys unlock what you seek. Some keys lead only to your end.\" *The ghost fades away*",
+          "choices": [],
+          "endNode": true
+        }
+      ]
+    },
+    {
+      "id": "catTree",
+      "startNodeId": "cat1",
+      "nodes": [
+        {
+          "id": "cat1",
+          "text": "*Meow*",
+          "choices": [],
+          "endNode": true
+        }
+      ]
+    },
+    {
+      "id": "portraitTree",
+      "startNodeId": "portrait1",
+      "nodes": [
+        {
+          "id": "portrait1",
+          "text": "*The eyes in the portrait seem to follow you* \"Ah, another lost soul seeking escape...\"",
+          "choices": [
+            { "text": "How do I escape?", "nextNodeId": "portrait2" },
+            { "text": "What do you know?", "nextNodeId": "portrait3" }
+          ],
+          "endNode": false
+        },
+        {
+          "id": "portrait2",
+          "text": "\"Before you stands a locked door, promising freedom. Yet the key you need isn't what it appears. Seek the small keeper who prefers the world from above.\"",
+          "choices": [
+            { "text": "What do you mean?", "nextNodeId": "portrait4" },
+            { "text": "Tell me more", "nextNodeId": "portrait4" }
+          ],
+          "endNode": false
+        },
+        {
+          "id": "portrait3",
+          "text": "\"I know that freedom lies beyond that locked door. But the key you seek is not here in the depths. Look to the highest point, where something small watches over hidden treasures.\"",
+          "choices": [
+            { "text": "What watches over it?", "nextNodeId": "portrait4" },
+            { "text": "What about the door?", "nextNodeId": "portrait5" }
+          ],
+          "endNode": false
+        },
+        {
+          "id": "portrait4",
+          "text": "\"In the highest room, It holds what you seek, but kindness may be required. \"",
+          "choices": [],
+          "endNode": true
+        },
+        {
+          "id": "portrait5",
+          "text": "\"The door is your escape, but only the master key will open it. The key lies with one who watches from above. Show kindness, and you may find what you need.\"",
+          "choices": [],
+          "endNode": true
+        }
+      ]
+    }
+  ],
+
+  "useRules": [
+    {
+      "id": "useRustyKeyOnDoor",
+      "itemId": "rustyKey",
+      "targetId": "lockedDoor",
+      "description": "Try the rusty key in the door.",
+      "successText": "You insert the rusty key into the lock and turn it. The key snaps in half! The door remains locked, and you realize this was a trap. The mansion's curse activates, and darkness consumes you...",
+      "unlockExitFromLocationId": null,
+      "unlockExitTargetLocationId": null,
+      "consumeItem": true,
+      "endGame": true,
+      "endingType": "FAKE_KEY"
+    },
+    {
+      "id": "useMasterKeyOnDoor",
+      "itemId": "masterKey",
+      "targetId": "lockedDoor",
+      "description": "Try the master key in the door.",
+      "successText": "The master key fits perfectly! The door unlocks with a satisfying click. You've found your way out and escaped the mansion!",
+      "unlockExitFromLocationId": null,
+      "unlockExitTargetLocationId": null,
+      "consumeItem": false,
+      "endGame": true,
+      "endingType": "VICTORY"
+    },
+    {
+      "id": "useGearOnDoll",
+      "itemId": "gear",
+      "targetId": "doll",
+      "description": "Insert the gear into the doll",
+      "successText": "The gear clicks perfectly into place. The doll shudders, then stands upright. Its gears begin to turn as the hatch above you creaks open, revealing a way to the attic.",
+      "unlockExitFromLocationId": "workshop",
+      "unlockExitTargetLocationId": "attic",
+      "consumeItem": true,
+      "endGame": false,
+      "endingType": null
+    },
+    {
+      "id": "useCandleOnPainting",
+      "itemId": "candle",
+      "targetId": "painting",
+      "description": " Light the candle to see the painting better.",
+      "successText": "As you light the candle, the flickering flame illuminates the painting. You see that there is an entrance to the attic from the workshop",
+      "unlockExitFromLocationId": null,
+      "unlockExitTargetLocationId": null,
+      "consumeItem": false,
+      "endGame": false,
+      "endingType": null
+    }
+  ],
+
+  "giveRules": [
+    {
+      "id": "giveFishToCat",
+      "itemId": "fish",
+      "npcId": "cat",
+      "successText": "The cat purrs happily as it devours the fish. After finishing, it looks at you with gratitude and drops something shiny at your feet. It's the master key! The cat meows once more before disappearing into the shadows.",
+      "rewardItemId": "masterKey",
+      "endGame": false,
+      "endingType": null
+    }
+  ]
+}
